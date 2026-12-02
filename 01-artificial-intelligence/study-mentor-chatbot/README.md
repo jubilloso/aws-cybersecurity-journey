@@ -23,3 +23,11 @@ Guidelines: Be direct, practical, and honest. Connect theory to real-world Linux
 
 ## ✅ Outcome
 By structuring context and clear behavioral constraints, the chatbot shifted from generic advice to actionable study plans, repository organization, and hands-on Linux exercises.
+
+
+## Personal Reflection
+This was my first experience creating a structured AI mentor.
+
+I learned how context, role assignment, and constraints can improve AI responses.
+
+The most interesting concept for me was Prompt Engineering because it showed how small changes in instructions can lead to better results.
