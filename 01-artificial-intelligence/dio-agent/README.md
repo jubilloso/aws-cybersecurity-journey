@@ -34,6 +34,5 @@ Because local agent chats reset context when a new conversation starts, a dedica
 
 ---
 
-## 💭 Key Takeaways
-- Configuring an agent requires clear, structured Markdown rules rather than complex programming—turning prompt engineering directly into system behavior.
-- Separating upstream repository files (`AGENTS.md`) from local ignored context files (`GEMINI.md` via `.git/info/exclude`) keeps personal data private while preserving clean `git pull` updates.
+## 💭 Personal Reflection
+After testing it in practice, I am really happy with my first experience using an AI agent to build a repository workspace using just my commands! First, I created a study plan with an AI Copilot and downloaded it as a PDF, and then I used Google Antigravity on Linux to generate the repository structure for me to review.
