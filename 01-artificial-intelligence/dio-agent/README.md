@@ -1,17 +1,39 @@
-# 🤖 AI Agent Repository & Study Workspace Automation
+# 🤖 DIO Agent & Persistent Context Architecture (Google Antigravity)
 
-Practical lab from the **Artificial Intelligence & Productivity** module of the **AWS - Cybersecurity Bootcamp (DIO)**.
+Practical implementation of the official **DIO Agent** (`digitalinnovationone/dio-agent`) integrated into **Google Antigravity** on **Linux Mint**, including a local persistent memory setup to maintain long-term study context across sessions.
 
-## 🎯 Objective
-Use an autonomous AI agent (**Google Antigravity**) on **Linux Mint** to scaffold and organize study repositories (`aws-cybersecurity-journey` and the `potencializando-estudos-carreira-com-ia` workspace) directly from a structured 30-day study plan, validating every generated file step by step.
+---
 
-## 🛠️ Workflow Executed
-1. **Study Plan Generation:** Created a personalized 30-day study plan with an AI Copilot and exported it to Markdown and PDF.
-2. **Linux Terminal Setup:** Created and organized project directories via the Linux Mint terminal (`mkdir`, `cd`, `mv`) and connected the workspace to **Google Antigravity**.
-3. **Agent Delegation:** Instructed the agent to explain the folder structure before creating the core files (`README.md`, `cronograma.md`, `anotacoes/semana-01.md`, and `recursos.md`).
-4. **Code & Structure Review:** Inspected all generated files (`+364` lines) to understand how the repository structure works before committing to GitHub.
+## 🏗️ How the Agent Architecture Works
+Modern workspace agents operate through natural-language instructions rather than traditional hardcoded logic:
+- **Harness (`Google Antigravity`):** The local runtime environment that provides file system access, terminal execution, and workspace awareness.
+- **Agent Definition (`AGENTS.md` & `agent/`):** Markdown files that define the mentor persona, teaching style (step-by-step guidance without giving away ready-made answers), and DIO platform knowledge.
+- **Modular Skills (`skills/*/SKILL.md`):** Specialized workflows automatically triggered by context (study planning, challenge troubleshooting, concept explanations, and GitHub portfolio reviews).
 
-## 💭 Personal Reflection
-Before this lab, it is no surprise that I had no prior experience with AI agents. I believe they will be very useful in the future, and at this moment, I initially plan to use them to create and organize repositories faster—like structuring my `aws-cybersecurity-journey` portfolio. Since I am a beginner, I need to truly understand all the steps, because I want to genuinely learn how these things work.
+---
 
-After testing it in practice, I am really happy with my first experience using an AI agent to build a repository workspace using just my commands! First, I created a study plan with an AI Copilot and downloaded it as a PDF, and then I used Google Antigravity on Linux to generate the repository structure for me to review.
+## ⚙️ Local Setup on Linux Mint
+
+1. **Cloned the official repository** into the local bootcamp workspace:
+   ```bash
+   cd ~/aws-bootcamp-repos && git clone https://github.com
+   ```
+2. **Connected to Google Antigravity:** Opened the `dio-agent` directory as a project workspace so the harness automatically loads `AGENTS.md` and the `skills/` directory.
+3. **Mapped the Full Bootcamp Curriculum:** Fed the complete 7-module, 31-activity syllabus of the **AWS - Cybersecurity Bootcamp** (from AI & Linux to AWS Security, Ethical Hacking, Vulnerability Exploitation, and the final `GuardAI` project) into the agent's context.
+
+---
+
+## 🧠 Persistent Memory Configuration (`GEMINI.md` + `.git/info/exclude`)
+Because local agent chats reset context when a new conversation starts, a dedicated local memory file was configured:
+- **Local Context File (`GEMINI.md`):** Created in the root of `dio-agent` (automatically read by Google Antigravity at the start of every new session) storing:
+  - Student profile (1st-semester Computer Science student focused on Cybersecurity & AWS Cloud on Linux Mint).
+  - Study schedule, routine constraints, and Git/Conventional Commits standards.
+  - Full 7-module syllabus mapping to `jubilloso/aws-cybersecurity-journey`.
+  - Personal security and long-term asset custody goals (air-gapped cold storage best practices).
+- **Conflict-Free Git Updates (`.git/info/exclude`):** Added `GEMINI.md` to `.git/info/exclude` so personal data stays strictly private on the local machine and never causes merge conflicts when running `git pull` to update the upstream `dio-agent` repository.
+
+---
+
+## 💭 Key Takeaways
+- Configuring an agent requires clear, structured Markdown rules rather than complex programming—turning prompt engineering directly into system behavior.
+- Separating upstream repository files (`AGENTS.md`) from local ignored context files (`GEMINI.md` via `.git/info/exclude`) keeps personal data private while preserving clean `git pull` updates.
