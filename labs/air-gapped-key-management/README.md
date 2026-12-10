@@ -4,6 +4,8 @@ Hands-on security architecture case study exploring **asymmetric cryptography**,
 
 ## 🎯 Security Objectives
 - **Physical Network Isolation (Air-Gapping):** Keep private keys (`BIP-39` mnemonic seed) strictly confined to an offline signer device that never connects to Wi-Fi, Ethernet, Bluetooth, or cellular networks.
+- **Analog Offline Seed Backup (Paper Backup):** Maintain a physical, non-digital paper copy of the `BIP-39` recovery phrase completely offline (never photographed or stored in the cloud) for disaster recovery.
+- **Analog Offline Seed Backup (Paper Backup):** Maintain a physical, non-digital paper copy of the `BIP-39` recovery phrase completely offline (never photographed or stored in the cloud) for disaster recovery.
 - **Multi-Device Watch-Only Monitoring:** Deploy read-only (*watch-only*) clients using only the Master Public Key (`zpub` / `BIP-84` Native SegWit) across two online endpoints (**Linux Mint workstation** and **online mobile device**), enabling cross-platform balance auditing and address generation without signing privileges.
 - **Offline Provisioning via USB (Sneakernet):** Verified the official Electrum release on the online Linux Mint workstation and transferred the installation package via physical USB media to provision the air-gapped signer without any internet exposure.
 
@@ -16,6 +18,12 @@ Hands-on security architecture case study exploring **asymmetric cryptography**,
   └── Builds Unsigned PSBT ──( QR / USB )──────────► └── Verifies & Signs PSBT Offline
                                                                │
   Broadcasts Signed Tx ◄─────( QR / USB )──────────────────────┘
+                                                               │
+                                               [ Analog Cold Backup (Paper) ]
+                                                 └── Offline BIP-39 Seed Recovery
+                                                               │
+                                               [ Analog Cold Backup (Paper) ]
+                                                 └── Offline BIP-39 Seed Recovery
 ```
 
 ## 🐧 Linux Environment & Hardening Practices
@@ -23,6 +31,8 @@ Hands-on security architecture case study exploring **asymmetric cryptography**,
 - **File Permissions & User-Space Isolation:** Configured execution permissions (`chmod +x`) and stored the binary in `~/.local/bin/` to keep user-space utilities cleanly separated from system-wide root directories (`/usr/bin`).
 - **Operational Security (OpSec) Controls:**
   - Zero network interfaces enabled on the signing device before, during, or after key generation.
+  - Analog paper recovery backup stored offline with zero digital or cloud copies.
+  - Analog paper recovery backup stored offline with zero digital or cloud copies.
   - Visual privacy controls (screen blanking / scene isolation) during live streams or screen sharing.
   - Strict exclusion of extended public keys (`zpub`), addresses, balances, and transaction metadata from public repositories.
 
