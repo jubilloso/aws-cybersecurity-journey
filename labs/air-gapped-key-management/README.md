@@ -1,19 +1,17 @@
-# 🔐 Cryptographic Key Management & Air-Gapped Two-Device Architecture Lab
+# 🔐 Cryptographic Key Management & Air-Gapped Multi-Device Architecture Lab
 
-Hands-on security architecture case study exploring **asymmetric cryptography**, **physical network isolation (air-gapping)**, and **offline transaction signing** across two dedicated environments.
+Hands-on security architecture case study exploring **asymmetric cryptography**, **physical network isolation (air-gapping)**, and **offline transaction signing** across separated online and offline environments.
 
 ## 🎯 Security Objectives
-- **Two-Device Physical Separation:** Separate cryptographic key custody from network connectivity using two distinct devices:
-  1. **Offline Signer (Air-Gapped Device):** Permanently disconnected from Wi-Fi, Ethernet, Bluetooth, and cellular networks.
-  2. **Online Workstation (Linux Mint):** Connected to the network for blockchain synchronization, address generation, and transaction broadcasting.
-- **Offline Provisioning via USB (Sneakernet):** Verified the official Electrum binary on the online workstation and transferred the installation package to the offline device via physical USB media, ensuring the offline environment never touches the internet.
-- **Least Privilege & Watch-Only Monitoring:** Imported only the Master Public Key (`zpub` / `BIP-84` Native SegWit) into the online Linux Mint workstation (`watch-only` mode), eliminating private key exposure on a networked machine.
+- **Physical Network Isolation (Air-Gapping):** Keep private keys (`BIP-39` mnemonic seed) strictly confined to an offline signer device that never connects to Wi-Fi, Ethernet, Bluetooth, or cellular networks.
+- **Multi-Device Watch-Only Monitoring:** Deploy read-only (*watch-only*) clients using only the Master Public Key (`zpub` / `BIP-84` Native SegWit) across two online endpoints (**Linux Mint workstation** and **online mobile device**), enabling cross-platform balance auditing and address generation without signing privileges.
+- **Offline Provisioning via USB (Sneakernet):** Verified the official Electrum release on the online Linux Mint workstation and transferred the installation package via physical USB media to provision the air-gapped signer without any internet exposure.
 
-## 🏗️ Two-Device Architecture & Data Flow
+## 🏗️ Multi-Device Architecture & Data Flow
 
 ```text
-[ Device 1: Online Workstation (Linux Mint) ]      [ Device 2: Offline Signer (Air-Gapped) ]
-  ├── Watch-Only Client (Electrum AppImage)          ├── Provisioned offline via USB media
+[ Online Endpoints: Linux Mint + Mobile ]          [ Offline Signer: Air-Gapped Device ]
+  ├── Watch-Only Clients (Electrum)                  ├── Provisioned offline via USB media
   ├── Master Public Key (zpub - Read Only)           ├── Holds Private Keys / Seed (BIP-39)
   └── Builds Unsigned PSBT ──( QR / USB )──────────► └── Verifies & Signs PSBT Offline
                                                                │
@@ -29,5 +27,5 @@ Hands-on security architecture case study exploring **asymmetric cryptography**,
   - Strict exclusion of extended public keys (`zpub`), addresses, balances, and transaction metadata from public repositories.
 
 ## 🧠 Key Cybersecurity Takeaways
-1. **Defense in Depth:** Even if the online Linux Mint workstation is fully compromised, an attacker cannot spend funds or extract private keys without physical access to the air-gapped signing device.
-2. **Trusted Path Verification:** Reviewing transaction outputs directly on the offline device protects against clipboard hijacking, address-swapping malware, and UI spoofing on the online machine.
+1. **Defense in Depth:** Even if both online endpoints (Linux Mint workstation and online mobile device) are compromised, an attacker cannot authorize transactions or extract private keys without physical access to the air-gapped signer.
+2. **Trusted Path Verification:** Reviewing transaction outputs directly on the offline device protects against clipboard hijacking, address-swapping malware, and UI spoofing on networked devices.
