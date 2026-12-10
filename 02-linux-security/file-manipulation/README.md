@@ -25,3 +25,12 @@ Hands-on command reference and notes from the **Manipulating Files in Linux** mo
 
 ## 📌 Next Lesson
 - **Locating Files in Linux** (`find`, `locate`, `whereis`, `which`)
+
+## 🧪 Hands-On SSH Lab Log (`jubilloso@servidor1`)
+
+- **Directory Permissions Discovery:** Confirmed that standard users receive `Permission denied` when running `touch` inside system directories (`/etc`, `/`), whereas `/home/jubilloso` (`~`) allows full file creation.
+- **Advanced Bracket Wildcards Tested:**
+  - `ls m?g*` / `ls ?sh*` — single-character positional matching combined with suffix wildcards.
+  - `ls primeiroarquviaquinaVM[1-3]*` — numeric range matching.
+  - `ls primeiroarquviaquinaVM[2,4]*` — specific character set matching.
+  - `ls primeiroarquviaquinaVM[^2,4]*` / `[^3-4]*` — negated character set/range matching.
